@@ -1,20 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500&display=swap');
-
 .fab-container {
+  box-sizing: border-box;
   position: fixed;
   bottom: 24px;
   right: 24px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1 0%, #2563eb 100%);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.45), 0 1px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
   z-index: 1000;
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
               box-shadow 0.2s ease;
@@ -24,12 +22,15 @@
 
 .fab-container:hover {
   transform: scale(1.12) translateY(-2px);
-  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.55), 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
-.fab-container:active {
+.fab-container:active .ai-mascot-art {
   transform: scale(0.95);
-  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+}
+
+.fab-container:focus-visible {
+  outline: 3px solid #53bfc0;
+  outline-offset: 4px;
 }
 
 .fab-tooltip {
@@ -37,9 +38,9 @@
   right: calc(100% + 12px);
   top: 50%;
   transform: translateY(-50%);
-  background: #1f2937;
+  background: #11233d;
   color: #fff;
-  font-family: 'Outfit', sans-serif;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
@@ -58,19 +59,38 @@
   top: 50%;
   transform: translateY(-50%);
   border: 5px solid transparent;
-  border-left-color: #1f2937;
+  border-left-color: #11233d;
 }
 
-.fab-container:hover .fab-tooltip {
+.fab-container:hover .fab-tooltip,
+.fab-container:focus-visible .fab-tooltip,
+.fab-container:focus .fab-tooltip {
   opacity: 1;
 }
 
 @media (max-width: 480px) {
   .fab-container {
-    width: 52px;
-    height: 52px;
-    font-size: 24px;
-    bottom: 16px;
-    right: 16px;
+    width: 62px;
+    height: 62px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px));
+  }
+
+  .fab-tooltip {
+    right: calc(100% + 8px);
+    max-width: calc(100vw - 100px);
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-container,
+  .fab-tooltip {
+    transition: none;
+  }
+
+  .fab-container:hover {
+    transform: none;
   }
 }

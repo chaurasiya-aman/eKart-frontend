@@ -3,6 +3,7 @@ import store from "../redux/store";
 import { setError } from "../redux/errorSlice";
 import { requestFinished, requestStarted } from "../redux/loadingSlice";
 import { getErrorMessage } from "../utils/getErrorMessage";
+import { isEmailWorkflowError } from "../utils/emailService";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -37,7 +38,10 @@ api.interceptors.response.use(
     const isServerError = status >= 500;
     const isRateLimited = status === 429;
 
-    if (!error.response || isServerError || isRateLimited) {
+    if (
+      !isEmailWorkflowError(error) &&
+      (!error.response || isServerError || isRateLimited)
+    ) {
       const title = !error.response
         ? "Connection problem"
         : isRateLimited

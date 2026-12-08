@@ -23,6 +23,7 @@ import { clearCartItemCount, getCartItemCount, setCartItemCount } from "@/redux/
 import api from "@/api/axios";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import "@/utils/Navbar.css";
+import FloatingAIButton from "@/components/FloatingAIButton";
 
 const Navbar = () => {
   const user = useSelector((state) => state.user.user);
@@ -84,6 +85,7 @@ const Navbar = () => {
   };
 
   return (
+    <>
     <nav className="fixed top-0 left-0 w-full h-16 bg-white/95 backdrop-blur-sm border-b border-gray-100 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex items-center gap-2 flex-shrink-0">
@@ -245,6 +247,8 @@ const Navbar = () => {
         </div>
       </div>
     </nav>
+    <FloatingAIButton />
+    </>
   );
 };
 

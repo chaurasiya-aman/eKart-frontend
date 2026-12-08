@@ -25,6 +25,7 @@ import Reverify from "./pages/Reverify";
 import AddProduct from "./pages/AddProduct";
 import AdminSettings from "./components/AdminSetting";
 import AllUsers from "./components/AllUsers";
+import AdminUserDetails from "./components/AdminUserDetails";
 import AdminRoute from "./components/AdminRoute";
 import OrdersPage from "./pages/OrdersPage";
 
@@ -99,6 +100,15 @@ const router = createBrowserRouter([
       <>
         <Navbar />
         <AdminRoute><AllUsers /></AdminRoute>
+      </>
+    ),
+  },
+  {
+    path: "/all-users/:userId",
+    element: (
+      <>
+        <Navbar />
+        <AdminRoute><AdminUserDetails /></AdminRoute>
       </>
     ),
   },

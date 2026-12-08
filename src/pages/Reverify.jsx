@@ -12,8 +12,11 @@ import { MailCheck, RefreshCw } from "lucide-react";
 import "@/utils/Reverify.css";
 import api from "@/api/axios";
 import { getErrorMessage } from "@/utils/getErrorMessage";
+import { useNavigate } from "react-router-dom";
+import { isEmailServiceUnavailable } from "@/utils/emailService";
 
 export default function Reverify() {
+  const navigate = useNavigate();
   const [resent, setResent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -28,6 +31,11 @@ export default function Reverify() {
       setMessage(response.data.message);
       setResent(true);
     } catch (error) {
+      if (isEmailServiceUnavailable(error)) {
+        navigate("/login", { state: { openDemoLogin: true } });
+        return;
+      }
+
       setMessage(getErrorMessage(error, "We couldn't resend the verification email. Check your email address and try again."));
       setResent(false);
     } finally {

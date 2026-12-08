@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import api from "@/api/axios";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import "@/utils/AllUsers.css";
@@ -29,6 +30,7 @@ const STATS_CONFIG = [
 ];
 
 export default function AllUsers() {
+  const navigate = useNavigate();
   const [users, setUsers]           = useState([]);
   const [search, setSearch]         = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
@@ -126,7 +128,20 @@ export default function AllUsers() {
                 filtered.map((u) => {
                   const fullName = `${u.firstName} ${u.lastName}`;
                   return (
-                    <tr key={u._id}>
+                    <tr
+                      key={u._id}
+                      className="all-users__row--clickable"
+                      role="link"
+                      tabIndex={0}
+                      aria-label={`View details for ${fullName}`}
+                      onClick={() => navigate(`/all-users/${u._id}`)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          navigate(`/all-users/${u._id}`);
+                        }
+                      }}
+                    >
                       <td className="all-users__td">
                         <div className="all-users__user-cell">
                           {u.profilePic ? (

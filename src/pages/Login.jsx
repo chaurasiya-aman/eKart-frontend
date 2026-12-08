@@ -1,22 +1,53 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { Eye, EyeOff, Loader2, ShoppingCart } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Eye, EyeOff, Loader2, ShoppingCart, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/redux/userSlice";
 import api from "@/api/axios";
 import { getErrorMessage } from "@/utils/getErrorMessage";
+import DemoLoginPopup from "@/components/DemoLoginPopup";
 
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const [showDemoPopup, setShowDemoPopup] = useState(false);
+  const [demoPopupMode, setDemoPopupMode] = useState("email-service");
 
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    const pendingState = location.state || {};
+    const prefillDemoAccount = pendingState.prefillDemoAccount;
+
+    if (
+      prefillDemoAccount?.email &&
+      prefillDemoAccount?.password
+    ) {
+      setFormData({
+        email: prefillDemoAccount.email,
+        password: prefillDemoAccount.password,
+      });
+      setShowPassword(false);
+    }
+
+    if (pendingState.openDemoLogin) {
+      setDemoPopupMode("email-service");
+      setShowDemoPopup(true);
+    }
+
+    if (!pendingState.openDemoLogin && !prefillDemoAccount) return;
+    navigate(
+      { pathname: location.pathname, search: location.search, hash: location.hash },
+      { replace: true, state: null },
+    );
+  }, [location.hash, location.pathname, location.search, location.state, navigate]);
 
   const formHandler = async (event) => {
     event.preventDefault();
@@ -77,7 +108,14 @@ export function Login() {
     }));
   };
 
+  const selectDemoAccount = ({ email, password }) => {
+    setFormData({ email, password });
+    setShowPassword(false);
+    setShowDemoPopup(false);
+  };
+
   return (
+    <>
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
@@ -93,6 +131,19 @@ export function Login() {
         </div>
 
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setDemoPopupMode("explore");
+              setShowDemoPopup(true);
+            }}
+            className="w-full h-11 mb-5 rounded-xl border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-100 font-semibold text-sm"
+          >
+            <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
+            Explore Demo
+          </Button>
+
           <form onSubmit={formHandler} noValidate className="space-y-5">
             <div className="space-y-1.5">
               <Label
@@ -187,5 +238,12 @@ export function Login() {
         </div>
       </div>
     </div>
+    <DemoLoginPopup
+      open={showDemoPopup}
+      mode={demoPopupMode}
+      onClose={() => setShowDemoPopup(false)}
+      onSelectDemo={selectDemoAccount}
+    />
+    </>
   );
 }

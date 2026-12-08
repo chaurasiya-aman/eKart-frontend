@@ -2,15 +2,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Eye, EyeOff, Loader2, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import api from "@/api/axios";
+import { isEmailServiceUnavailable } from "@/utils/emailService";
 
 export function SignUp() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const submissionInProgress = useRef(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -23,6 +25,7 @@ export function SignUp() {
 
   const formHandler = async (event) => {
     event.preventDefault();
+    if (submissionInProgress.current) return;
     if (
       !formData.email.trim() ||
       !formData.firstName.trim() ||
@@ -32,9 +35,24 @@ export function SignUp() {
       toast.error("All fields are required");
       return;
     }
+
+    const email = formData.email.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      toast.error("Enter a valid email address.");
+      return;
+    }
+    if (formData.password.trim().length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
+
     try {
+      submissionInProgress.current = true;
       setLoading(true);
-      const res = await api.post(`${API_URL}/api/v1/user/register`, formData, {
+      const res = await api.post(`${API_URL}/api/v1/user/register`, {
+        ...formData,
+        email,
+      }, {
         headers: { "Content-type": "application/json" },
       });
       if (res.data.success) {
@@ -43,8 +61,19 @@ export function SignUp() {
         setFormData({ firstName: "", lastName: "", email: "", password: "" });
       }
     } catch (error) {
+      if (isEmailServiceUnavailable(error)) {
+        navigate("/login", { state: { openDemoLogin: true } });
+        return;
+      }
+
+      if (error?.response?.data?.code === "EMAIL_ALREADY_REGISTERED") {
+        toast.error("This email is already registered. Please log in instead.");
+        return;
+      }
+
       toast.error(getErrorMessage(error, "We couldn't create your account. Check your details and try again."));
     } finally {
+      submissionInProgress.current = false;
       setLoading(false);
     }
   };
@@ -147,7 +176,14 @@ export function SignUp() {
               disabled={loading}
               className="w-full h-11 rounded-xl bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm cursor-pointer mt-2"
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create Account"}
+              {loading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Creating account...
+                </>
+              ) : (
+                "Create Account"
+              )}
             </Button>
           </form>
 

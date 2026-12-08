@@ -1,0 +1,175 @@
+.demo-login-popup {
+  box-sizing: border-box;
+  width: min(700px, calc(100vw - 24px));
+  max-width: 700px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgb(15 23 42 / 24%);
+}
+
+.demo-login-popup::backdrop {
+  background: rgb(15 23 42 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.demo-login-popup__content {
+  position: relative;
+  padding: 32px;
+}
+
+.demo-login-popup__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  background: #f3f4f6;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.demo-login-popup__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.demo-login-popup__heading {
+  max-width: 580px;
+  padding-right: 36px;
+}
+
+.demo-login-popup__eyebrow {
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.demo-login-popup__heading h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.demo-login-popup__heading p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.demo-login-popup__accounts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.demo-login-popup__account {
+  min-width: 0;
+  padding: 18px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.demo-login-popup__account h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.demo-login-popup__account dl {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.demo-login-popup__account dl > div {
+  min-width: 0;
+}
+
+.demo-login-popup__account dt {
+  margin-bottom: 3px;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.demo-login-popup__account dd {
+  margin: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.demo-login-popup__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #111827;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.demo-login-popup__select:hover {
+  background: #374151;
+}
+
+.demo-login-popup__close:focus-visible,
+.demo-login-popup__select:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .demo-login-popup__accounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-login-popup__content {
+    padding: 24px 18px;
+  }
+
+  .demo-login-popup__close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .demo-login-popup__heading {
+    padding-right: 28px;
+  }
+
+  .demo-login-popup__account {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-login-popup__select {
+    transition: none;
+  }
+}
