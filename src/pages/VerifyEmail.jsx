@@ -15,37 +15,42 @@ import "@/utils/VerifyEmail.css";
 export function VerifyEmail() {
   const { token } = useParams();
 
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("Verifying...");
   const [success, setSuccess] = useState(null);
-
-  const API_URL = import.meta.env.VITE_API_URL;
-
-  const verifyEmail = async () => {
-    setStatus("Verifying...");
-    setSuccess(null);
-
-    try {
-      const res = await api.post(`${API_URL}/api/v1/user/verify/${token}`);
-
-      if (res.data.success) {
-        setSuccess(true);
-        setStatus(res.data.message || "Email Verified Successfully");
-      } else {
-        setSuccess(false);
-        setStatus(res.data.message || "Verification failed");
-      }
-    } catch (error) {
-      setSuccess(false);
-      setStatus(
-        getErrorMessage(error, "We couldn't verify your email. The link may have expired; request a new one and try again."),
-      );
-    }
-  };
+  const [expired, setExpired] = useState(false);
 
   useEffect(() => {
-    if (token) {
-      verifyEmail();
-    }
+    if (!token) return undefined;
+    let active = true;
+
+    const verifyEmail = async () => {
+      try {
+        const res = await api.post(`/api/v1/user/verify/${token}`);
+        if (!active) return;
+
+        if (res.data.success) {
+          setExpired(false);
+          setSuccess(true);
+          setStatus(res.data.message || "Email Verified Successfully");
+        } else {
+          setSuccess(false);
+          setStatus(res.data.message || "Verification failed");
+        }
+      } catch (error) {
+        if (!active) return;
+        setSuccess(false);
+        setExpired(error?.response?.data?.code === "TOKEN_EXPIRED");
+        setStatus(
+          error?.response?.data?.message ||
+            getErrorMessage(error, "We couldn't verify your email. The link may have expired; request a new one and try again."),
+        );
+      }
+    };
+
+    verifyEmail();
+    return () => {
+      active = false;
+    };
   }, [token]);
 
   const iconWrapClass =
@@ -107,13 +112,22 @@ export function VerifyEmail() {
           <CardDescription className="ve-desc">{description}</CardDescription>
         </CardHeader>
 
-        {success && (
+        {success ? (
           <CardFooter className="ve-footer">
             <Link to="/login" className="ve-login-btn">
               Go to Login
             </Link>
           </CardFooter>
-        )}
+        ) : expired ? (
+          <CardFooter className="ve-footer">
+            <Link to="/re-verify" className="ve-login-btn">
+              Request a fresh verification link
+            </Link>
+            <Link to="/login" className="ve-login-btn">
+              Go to Login
+            </Link>
+          </CardFooter>
+        ) : null}
       </Card>
     </div>
   );

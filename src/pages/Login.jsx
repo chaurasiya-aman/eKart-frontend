@@ -57,11 +57,11 @@ export function Login() {
     }
     try {
       setLoading(true);
-      localStorage.setItem("userEmail", formData.email);
       const res = await api.post(`/api/v1/user/login`, formData, {
         headers: { "Content-type": "application/json" },
       });
       if (res.data.success) {
+        localStorage.setItem("userEmail", res.data.user.email);
         localStorage.setItem("accessToken", res.data.accessToken);
         dispatch(
           setUser({
@@ -81,6 +81,14 @@ export function Login() {
       }
     } catch (error) {
       const status = error?.response?.status;
+      const code = error?.response?.data?.code;
+      if (code === "EMAIL_NOT_VERIFIED") {
+        const email = formData.email.trim().toLowerCase();
+        localStorage.setItem("userEmail", email);
+        navigate("/re-verify", { state: { email } });
+        return;
+      }
+
       const message = getErrorMessage(error, status === 401
         ? "Incorrect password. Please try again."
         : "We couldn't sign you in. Check your details and try again.");
@@ -92,9 +100,6 @@ export function Login() {
 
       if (status === 404) {
         navigate("/signup");
-      }
-      if (message === "Please verify your account first") {
-        navigate("/re-verify");
       }
     } finally {
       setLoading(false);

@@ -61,17 +61,69 @@
   min-height: 0;
 }
 
-.reverify-success-banner {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #bbf7d0;
+.reverify-email-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.reverify-email-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d1d5db;
   border-radius: 8px;
-  padding: 0.65rem 1rem;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.reverify-email-input:focus-visible {
+  border-color: #3b82f6;
+  outline: 3px solid rgb(59 130 246 / 20%);
+  outline-offset: 1px;
+}
+
+.reverify-email-input:disabled {
+  background: #f9fafb;
+  color: #6b7280;
+}
+
+.reverify-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
   font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.reverify-message--success {
+  border-color: #bbf7d0;
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.reverify-message--info {
+  border-color: #bfdbfe;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.reverify-message--error {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+  color: #b91c1c;
 }
 
 .reverify-footer {
@@ -113,6 +165,24 @@
   background-color: #22c55e;
 }
 
+.reverify-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  font-weight: 600;
+}
+
+.reverify-login-btn:hover {
+  background: #374151;
+  color: #fff;
+  text-decoration: none;
+}
+
 .reverify-resend-icon {
   flex-shrink: 0;
   transition: transform 0.3s;
@@ -139,4 +209,18 @@
 .reverify-back-link:hover {
   color: #111827;
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .reverify-card-header {
+    padding: 1.5rem 1.25rem 1rem;
+  }
+
+  .reverify-card-content {
+    padding: 0 1.25rem;
+  }
+
+  .reverify-footer {
+    padding: 1.1rem 1.25rem 1.5rem;
+  }
 }

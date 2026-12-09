@@ -56,6 +56,7 @@ export function SignUp() {
         headers: { "Content-type": "application/json" },
       });
       if (res.data.success) {
+        localStorage.setItem("userEmail", email);
         toast.success(res.data.message);
         setTimeout(() => navigate("/verify"), 1000);
         setFormData({ firstName: "", lastName: "", email: "", password: "" });
